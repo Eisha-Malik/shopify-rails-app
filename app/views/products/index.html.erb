@@ -1,0 +1,37 @@
+<% if current_user.shopify_token.blank? %>
+  <div class="connect-wrapper">
+    <div class="connect-box">
+      <h2>🛍️ Connect Shopify</h2>
+      <p>Enter your store details to get started</p>
+      <%= form_tag '/connect_shopify', method: :post do %>
+        <input type="text" name="shop" placeholder="your-store-name"/>
+        <input type="text" name="token" placeholder="Your Access Token"/>
+        <button type="submit" class="connect-btn">Connect Shopify Account</button>
+      <% end %>
+    </div>
+  </div>
+<% else %>
+  <div class="navbar">
+    <h2>🛍️ Shopify Products</h2>
+    <%= link_to "Logout", destroy_user_session_path, data: { turbo_method: :delete }, class: "logout-btn" %>
+  </div>
+
+  <div class="page-wrapper">
+    <div class="products-grid">
+      <% @products.each do |product| %>
+        <div class="product-card">
+          <% if product.image.present? %>
+            <img src="<%= product.image %>" alt="<%= product.title %>" class="product-image">
+          <% end %>
+          <div class="product-content">
+            <h3><%= product.title %></h3>
+            <p class="price">$<%= product.price %></p>
+            <p class="description">
+              <%= truncate(strip_tags(product.description.to_s), length: 80) %>
+            </p>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>
